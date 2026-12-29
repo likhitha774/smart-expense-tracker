@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💰 Smart Expense Tracker</h1>
+            <p class="subtitle">Track your income and expenses efficiently</p>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard">
+            <div class="stats-card income">
+                <div class="stats-icon">📈</div>
+                <div class="stats-content">
+                    <h3>Total Income</h3>
+                    <p class="stats-value" id="totalIncome">₹0.00</p>
+                </div>
+            </div>
+
+            <div class="stats-card expense">
+                <div class="stats-icon">📉</div>
+                <div class="stats-content">
+                    <h3>Total Expenses</h3>
+                    <p class="stats-value" id="totalExpenses">₹0.00</p>
+                </div>
+            </div>
+
+            <div class="stats-card balance">
+                <div class="stats-icon">⚖️</div>
+                <div class="stats-content">
+                    <h3>Balance</h3>
+                    <p class="stats-value" id="balance">₹0.00</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Transaction Form -->
+        <section class="form-section">
+            <h2>Add Transaction</h2>
+            <form id="transactionForm" class="transaction-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" placeholder="Enter title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" placeholder="Enter amount" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <optgroup label="Income">
+                                <option value="Salary">Salary</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Bonus">Bonus</option>
+                                <option value="Other Income">Other Income</option>
+                            </optgroup>
+                            <optgroup label="Expenses">
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Other Expense">Other Expense</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="type" value="income" required> Income
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="type" value="expense"> Expense
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Transaction</button>
+            </form>
+        </section>
+
+        <!-- Search and Filter Section -->
+        <section class="search-section">
+            <h2>Transactions</h2>
+            <div class="filter-controls">
+                <input type="text" id="searchInput" placeholder="Search by title or category..." class="search-input">
+                <select id="typeFilter" class="filter-select">
+                    <option value="">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">All Categories</option>
+                </select>
+                <button id="resetFilter" class="btn btn-secondary">Reset Filters</button>
+            </div>
+        </section>
+
+        <!-- Category Summary Section -->
+        <section class="summary-section" id="summarySection" style="display: none;">
+            <h2>Expense Summary by Category</h2>
+            <div class="category-chart" id="categoryChart"></div>
+        </section>
+
+        <!-- Transactions List -->
+        <section class="transactions-section">
+            <div class="transactions-container">
+                <div id="transactionsList" class="transactions-list">
+                    <p class="empty-message">No transactions yet. Add one to get started!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Transaction</h2>
+                <form id="editForm" class="transaction-form">
+                    <input type="hidden" id="editId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editTitle">Title</label>
+                            <input type="text" id="editTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAmount">Amount</label>
+                            <input type="number" id="editAmount" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editCategory">Category</label>
+                            <select id="editCategory" required>
+                                <option value="">Select Category</option>
+                                <optgroup label="Income">
+                                    <option value="Salary">Salary</option>
+                                    <option value="Freelance">Freelance</option>
+                                    <option value="Bonus">Bonus</option>
+                                    <option value="Other Income">Other Income</option>
+                                </optgroup>
+                                <optgroup label="Expenses">
+                                    <option value="Food">Food</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Utilities">Utilities</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Rent">Rent</option>
+                                    <option value="Other Expense">Other Expense</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editDate">Date</label>
+                            <input type="date" id="editDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Type</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="editType" value="income" required> Income
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="editType" value="expense"> Expense
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn btn-primary">Update Transaction</button>
+                        <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
